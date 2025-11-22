@@ -1,0 +1,55 @@
+﻿@model IEnumerable<LaboratoriosCampusTech.Models.Laboratorio>
+
+@{
+    ViewData["Title"] = "Laboratorios Reservados";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Mensaje"] is string msg)
+{
+    <div class="alert alert-success" role="alert">@msg</div>
+}
+
+<p>
+    <a asp-controller="Laboratorios" asp-action="Create" class="btn btn-primary">+ Nueva reserva</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No hay laboratorios apartados todavia</p>
+}
+else
+{
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre del profesor</th>
+                <th>Correo Institucional</th>
+                <th>Nombre del laboratorio</th>
+                <th>Fecha de la reserva</th>
+                <th>Hora de inicio</th>
+                <th>Hora de fin</th>
+                <th>Descripcion de la reserva</th>
+                <th>Codigo de la reserva</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model)
+            {
+                <tr>
+                    <td>@l.Id</td>
+                    <td>@l.NombreProfesor</td>
+                    <td>@l.CorreoInstitucional</td>
+                    <td>@l.NombreLaboratorio</td>
+                    <td>@l.FechaReserva</td>
+                    <td>@l.HoraInicio</td>
+                    <td>@l.HoraFin</td>
+                    <td>@l.Motivo</td>
+                    <td>@l.CodigoReserva</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
